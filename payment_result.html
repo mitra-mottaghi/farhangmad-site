@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<title>نتیجه پرداخت | تجهیزات پزشکی فرهنگ‌مد</title>
+<link rel="stylesheet" href="styles.css?v=10">
+<style>
+.result-wrap{max-width:520px;margin:60px auto;padding:0 20px 60px;text-align:center;}
+.result-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:40px 28px;box-shadow:var(--shadow);}
+.result-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.result-icon.success{background:var(--teal-100);color:var(--teal-700);}
+.result-icon.fail{background:#FBE7E5;color:#C5504A;}
+.result-icon svg{width:32px;height:32px;}
+.result-card h1{font-size:19px;font-weight:800;color:var(--teal-900);margin-bottom:10px;}
+.result-card p{font-size:13.5px;color:#5C7B76;line-height:1.9;margin-bottom:20px;}
+.result-ref{background:var(--mint);border-radius:10px;padding:12px;font-size:13px;color:var(--teal-900);font-weight:700;margin-bottom:20px;}
+</style>
+</head>
+<body>
+
+<header class="main">
+  <div class="header-row container">
+    <a href="index.html" class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21c-4.5-2.7-8-6.2-8-10.6C4 6.4 6.7 4 9.6 4 11 4 12 4.8 12 4.8S13 4 14.4 4C17.3 4 20 6.4 20 10.4 20 14.8 16.5 18.3 12 21z"/></svg></span>
+      <span class="name">تجهیزات پزشکی فرهنگ‌مد<small>سلامت شما، اولویت ماست</small></span>
+    </a>
+  </div>
+</header>
+
+<div class="result-wrap">
+  <div class="result-card" id="resultCard">
+    <p style="color:#5C7B76;">در حال بررسی نتیجه پرداخت...</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var status = params.get('status');
+  var order = params.get('order');
+  var ref = params.get('ref');
+  var msg = params.get('msg');
+  var card = document.getElementById('resultCard');
+
+  if(status === 'success'){
+    localStorage.removeItem('fm_cart_v1');
+    card.innerHTML =
+      '<div class="result-icon success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+      '<h1>پرداخت با موفقیت انجام شد</h1>' +
+      '<p>سفارش شما ثبت و پرداخت آن تایید شد. به‌زودی برای ارسال کالا با شما هماهنگ می‌شود.</p>' +
+      (order ? '<div class="result-ref">کد سفارش: #' + order + (ref ? ' — کد پیگیری تراکنش: ' + ref : '') + '</div>' : '') +
+      '<a href="dashboard.html" class="cta">مشاهده سفارش‌های من</a>';
+  } else if(status === 'cancelled'){
+    card.innerHTML =
+      '<div class="result-icon fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></div>' +
+      '<h1>پرداخت انجام نشد</h1>' +
+      '<p>پرداخت توسط شما لغو شد یا ناتمام ماند. سفارش شما ذخیره شده و می‌توانید دوباره تلاش کنید.</p>' +
+      '<a href="cart.html" class="cta">بازگشت به سبد خرید</a>';
+  } else if(status === 'failed'){
+    card.innerHTML =
+      '<div class="result-icon fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></div>' +
+      '<h1>پرداخت تایید نشد</h1>' +
+      '<p>' + (msg || 'در تایید تراکنش مشکلی پیش آمد.') + '</p>' +
+      '<a href="cart.html" class="cta">بازگشت به سبد خرید</a>';
+  } else {
+    card.innerHTML =
+      '<div class="result-icon fail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></div>' +
+      '<h1>خطا</h1>' +
+      '<p>' + (msg || 'اطلاعات تراکنش پیدا نشد.') + '</p>' +
+      '<a href="cart.html" class="cta">بازگشت به سبد خرید</a>';
+  }
+})();
+</script>
+</body>
+</html>

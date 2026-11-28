@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<title>محصولات | تجهیزات پزشکی فرهنگ‌مد</title>
+<link rel="stylesheet" href="styles.css?v=10">
+<style>
+.card-media svg{width:52px;height:52px;}
+.card-title{min-height:38px;}
+.cat-block{margin-bottom:46px;}
+.cat-block-title{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-top:6px;scroll-margin-top:130px;}
+.cat-block-title h2{font-size:19px;font-weight:800;color:var(--teal-900);}
+.cat-block-title span.n{font-size:12.5px;color:#5C7B76;font-weight:600;background:var(--teal-100);padding:4px 10px;border-radius:999px;}
+.variant-row{display:flex;align-items:center;gap:8px;margin-top:2px;}
+.variant-row label{font-size:11.5px;color:#5C7B76;font-weight:600;white-space:nowrap;}
+.variant-select{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:12.5px;background:var(--mint);color:var(--ink);font-family:inherit;}
+.cat-block.is-hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span class="brand-line">تجهیزات پزشکی فرهنگ‌مد — مرکز تخصصی تجهیزات و ملزومات پزشکی</span>
+    <div class="links">
+      <a href="contact.html">تماس با ما</a>
+      <a href="products.html">تجهیزات تخصصی</a>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="header-row container">
+    <a href="index.html" class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21c-4.5-2.7-8-6.2-8-10.6C4 6.4 6.7 4 9.6 4 11 4 12 4.8 12 4.8S13 4 14.4 4C17.3 4 20 6.4 20 10.4 20 14.8 16.5 18.3 12 21z"/></svg></span>
+      <span class="name">تجهیزات پزشکی فرهنگ‌مد<small>سلامت شما، اولویت ماست</small></span>
+    </a>
+    <div class="search search-header">
+      <input type="text" placeholder="جستجوی محصول، برند یا دسته‌بندی...">
+      <button aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+    </div>
+    <div class="header-actions">
+      <span id="accountSlot"><a class="icon-btn" href="login.html" aria-label="حساب کاربری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a></span>
+      <a class="icon-btn" href="cart.html" aria-label="سبد خرید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="badge">0</span></a>
+    </div>
+  </div>
+  <nav class="primary">
+    <div class="container">
+      <a href="index.html">خانه</a>
+      <a href="products.html" class="active">محصولات</a>
+      <a href="products.html#kits">کیت و کیف کمک اولیه</a>
+      <a href="products.html#bandages">گاز، باند و چسب</a>
+      <a href="products.html#antiseptic">ضدعفونی و مراقبت زخم</a>
+      <a href="products.html#hygiene">دستکش و بهداشتی</a>
+      <a href="products.html#clinical">تجهیزات و مبلمان کلینیکی</a>
+      <a href="articles.html">مقالات پزشکی</a>
+      <a href="contact.html">تماس با ما</a>
+    </div>
+  </nav>
+</header>
+<div class="search search-mobile">
+  <input type="text" placeholder="جستجوی محصول، برند یا دسته‌بندی...">
+  <button aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+</div>
+
+<div class="breadcrumb"><a href="index.html">خانه</a><span>/</span><span class="cur">همه محصولات</span></div>
+
+<div class="products-layout">
+  <aside class="filters">
+    <h3>فیلتر محصولات</h3>
+    <div class="filter-group">
+      <h4>دسته‌بندی</h4>
+      <label class="filter-item"><span style="display:flex;align-items:center;gap:8px;"><input type="checkbox" data-cat="kits" checked>کیت و کیف کمک اولیه</span><span class="count">۱</span></label>
+      <label class="filter-item"><span style="display:flex;align-items:center;gap:8px;"><input type="checkbox" data-cat="bandages" checked>گاز، باند و چسب</span><span class="count">۷</span></label>
+      <label class="filter-item"><span style="display:flex;align-items:center;gap:8px;"><input type="checkbox" data-cat="antiseptic" checked>ضدعفونی و مراقبت زخم</span><span class="count">۳</span></label>
+      <label class="filter-item"><span style="display:flex;align-items:center;gap:8px;"><input type="checkbox" data-cat="hygiene" checked>دستکش و بهداشتی</span><span class="count">۴</span></label>
+      <label class="filter-item"><span style="display:flex;align-items:center;gap:8px;"><input type="checkbox" data-cat="clinical" checked>تجهیزات و مبلمان کلینیکی</span><span class="count">۷</span></label>
+    </div>
+    <div class="filter-group">
+      <h4>محدوده قیمت (تومان)</h4>
+      <div class="price-inputs">
+        <input type="text" placeholder="از">
+        <input type="text" placeholder="تا">
+      </div>
+    </div>
+    <button class="apply-btn" id="applyFilter">اعمال فیلتر</button>
+  </aside>
+
+  <div>
+    <div class="products-toolbar">
+      <span class="count">۲۲ محصول در ۵ دسته‌بندی</span>
+      <select class="sort-select">
+        <option value="">مرتب‌سازی: پیش‌فرض</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="expensive">گران‌ترین</option>
+        <option value="rating">پراُمتیازترین</option>
+      </select>
+    </div>
+
+    <!-- ===================== 1. کیت و کیف کمک اولیه ===================== -->
+    <section class="cat-block" data-cat="kits" id="kits">
+      <div class="cat-block-title"><h2>کیت و کیف کمک اولیه</h2><span class="n">۱ محصول</span></div>
+      <div class="grid products-grid">
+        <div class="card" data-price="495000" data-rating="4.8">
+          <div class="card-media"><span class="tag">پرفروش</span>
+            <img src="images/aidbag.jpeg" alt="کیف کمک‌های اولیه خانواده">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=aidbag">کیف کمک‌های اولیه خانواده</a></div>
+            <div class="stars">★★★★★<span>(۴.۸)</span></div>
+            <div class="price">۴۹۵,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. گاز، باند و چسب ===================== -->
+    <section class="cat-block" data-cat="bandages" id="bandages">
+      <div class="cat-block-title"><h2>گاز، باند و چسب</h2><span class="n">۷ محصول</span></div>
+      <div class="grid products-grid">
+
+        <div class="card" data-price="35000" data-rating="4.7">
+          <div class="card-media"><span class="tag">پرفروش</span>
+            <img src="images/gazestriltebi.webp" alt="گاز استریل طبی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=gaz">گاز استریل طبی (بسته‌ای)</a></div>
+            <div class="stars">★★★★★<span>(۴.۷)</span></div>
+            <div class="price"><span class="price-num">۳۵,۰۰۰</span> <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="20000" data-rating="4.5">
+          <div class="card-media">
+            <img src="images/bandkenarbafte.jpeg" alt="باند کنار بافته">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=bandkenar">باند کنار بافته</a></div>
+            <div class="stars">★★★★☆<span>(۴.۵)</span></div>
+            <div class="variant-row"><label>سایز:</label>
+              <select class="variant-select" data-prices="20000|34000">
+                <option>سایز ۵</option>
+                <option>سایز ۱۰</option>
+              </select>
+            </div>
+            <div class="price"><span class="price-num">۲۰,۰۰۰</span> <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="29000" data-rating="4.4">
+          <div class="card-media">
+            <img src="images/bandkeshielastik.jpg" alt="باندکشی الاستیک">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=bandkeshi">باندکشی الاستیک</a></div>
+            <div class="stars">★★★★☆<span>(۴.۴)</span></div>
+            <div class="variant-row"><label>سایز:</label>
+              <select class="variant-select" data-prices="29000|48000">
+                <option>سایز ۵</option>
+                <option>سایز ۱۰</option>
+              </select>
+            </div>
+            <div class="price"><span class="price-num">۲۹,۰۰۰</span> <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="38000" data-rating="4.6">
+          <div class="card-media">
+            <img src="images/chasbelecopelast.jpeg" alt="چسب لکوپلاست">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=lekoplast">چسب لکوپلاست</a></div>
+            <div class="stars">★★★★★<span>(۴.۶)</span></div>
+            <div class="variant-row"><label>عرض:</label>
+              <select class="variant-select" data-prices="38000|55000">
+                <option>۲.۵ سانتی‌متر</option>
+                <option>۵ سانتی‌متر</option>
+              </select>
+            </div>
+            <div class="price"><span class="price-num">۳۸,۰۰۰</span> <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="68000" data-rating="4.8">
+          <div class="card-media"><span class="tag">ضدحساسیت</span>
+            <img src="images/chasbzedhasasiatposti.jpg" alt="چسب ضد حساسیت پوستی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=zedhasasiat">چسب ضد حساسیت پوستی</a></div>
+            <div class="stars">★★★★★<span>(۴.۸)</span></div>
+            <div class="price">۶۸,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="29000" data-rating="4.4">
+          <div class="card-media">
+            <img src="images/chasbezakhamtebi.jpeg" alt="چسب زخم طبی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=chasbzakham">چسب زخم طبی (بسته‌ای)</a></div>
+            <div class="stars">★★★★☆<span>(۴.۴)</span></div>
+            <div class="price">۲۹,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="38000" data-rating="4.7">
+          <div class="card-media">
+            <img src="images/pansemanamadeestril.jpeg" alt="پانسمان آماده استریل">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=panseman">پانسمان آماده استریل</a></div>
+            <div class="stars">★★★★★<span>(۴.۷)</span></div>
+            <div class="price">۳۸,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== 3. ضدعفونی و مراقبت زخم ===================== -->
+    <section class="cat-block" data-cat="antiseptic" id="antiseptic">
+      <div class="cat-block-title"><h2>ضدعفونی و مراقبت زخم</h2><span class="n">۳ محصول</span></div>
+      <div class="grid products-grid">
+
+        <div class="card" data-price="65000" data-rating="4.8">
+          <div class="card-media"><span class="tag">ضدعفونی</span>
+            <img src="images/batadin.jpeg" alt="بتادین">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=betadine">بتادین (محلول ضدعفونی‌کننده)</a></div>
+            <div class="stars">★★★★★<span>(۴.۸)</span></div>
+            <div class="price">۶۵,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="22000" data-rating="4.5">
+          <div class="card-media">
+            <img src="images/padalkoli.jpg" alt="پد الکلی ضدعفونی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=padalkoli">پد الکلی ضدعفونی (بسته‌ای)</a></div>
+            <div class="stars">★★★★☆<span>(۴.۵)</span></div>
+            <div class="price">۲۲,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="145000" data-rating="4.3">
+          <div class="card-media">
+            <img src="images/komberesesardvagarm.jpeg" alt="کمپرس سرد و گرم">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=kompres">کمپرس سرد و گرم ژلی</a></div>
+            <div class="stars">★★★★☆<span>(۴.۳)</span></div>
+            <div class="price">۱۴۵,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== 4. دستکش و بهداشتی ===================== -->
+    <section class="cat-block" data-cat="hygiene" id="hygiene">
+      <div class="cat-block-title"><h2>دستکش و بهداشتی</h2><span class="n">۴ محصول</span></div>
+      <div class="grid products-grid">
+
+        <div class="card" data-price="189000" data-rating="4.2">
+          <div class="card-media">
+            <img src="images/dastkeshyekbarmasraf.jpeg" alt="دستکش یکبار مصرف">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=dastkesh">دستکش یکبار مصرف لاتکس (بسته ۱۰۰ تایی)</a></div>
+            <div class="stars">★★★★☆<span>(۴.۲)</span></div>
+            <div class="price">۱۸۹,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="25000" data-rating="4.6">
+          <div class="card-media">
+            <img src="images/panbebehdashti.jpeg" alt="پنبه بهداشتی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=panbe">پنبه بهداشتی</a></div>
+            <div class="stars">★★★★★<span>(۴.۶)</span></div>
+            <div class="variant-row"><label>وزن:</label>
+              <select class="variant-select" data-prices="25000|42000">
+                <option>۵۰ گرم — رایا</option>
+                <option>۱۰۰ گرم — گل ارکیده</option>
+              </select>
+            </div>
+            <div class="price"><span class="price-num">۲۵,۰۰۰</span> <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="22000" data-rating="4.3">
+          <div class="card-media">
+            <img src="images/abslangchobi.jpeg" alt="آبسلانگ چوبی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=abzolang">آبسلانگ چوبی</a></div>
+            <div class="stars">★★★★☆<span>(۴.۳)</span></div>
+            <div class="variant-row"><label>برند:</label>
+              <select class="variant-select" data-prices="22000|28000">
+                <option>کاسپین</option>
+                <option>سینا</option>
+              </select>
+            </div>
+            <div class="price"><span class="price-num">۲۲,۰۰۰</span> <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="49000" data-rating="4.4">
+          <div class="card-media">
+            <img src="images/atelangoshti.jpeg" alt="آتل انگشتی آلومینیومی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=atel">آتل انگشتی آلومینیومی</a></div>
+            <div class="stars">★★★★☆<span>(۴.۴)</span></div>
+            <div class="price">۴۹,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== 5. تجهیزات و مبلمان کلینیکی ===================== -->
+    <section class="cat-block" data-cat="clinical" id="clinical">
+      <div class="cat-block-title"><h2>تجهیزات و مبلمان کلینیکی</h2><span class="n">۷ محصول</span></div>
+      <div class="grid products-grid">
+
+        <div class="card" data-price="980000" data-rating="4.7">
+          <div class="card-media"><span class="tag">دیجیتال</span>
+            <img src="images/tarazoyevaznkeshi.jpg" alt="ترازوی دیجیتال وزن‌کشی کومری">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=tarazoo">ترازوی دیجیتال وزن‌کشی کومری</a></div>
+            <div class="stars">★★★★★<span>(۴.۷)</span></div>
+            <div class="price">۹۸۰,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="690000" data-rating="4.5">
+          <div class="card-media">
+            <img src="images/ghadsanjdivari.jpeg" alt="قدسنج دیواری طبی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=ghadsanj">قدسنج دیواری طبی</a></div>
+            <div class="stars">★★★★☆<span>(۴.۵)</span></div>
+            <div class="price">۶۹۰,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="750000" data-rating="4.2">
+          <div class="card-media">
+            <img src="images/maketdandan.jpg" alt="ماکت آموزشی دندان">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=maket">ماکت آموزشی دندان</a></div>
+            <div class="stars">★★★★☆<span>(۴.۲)</span></div>
+            <div class="price">۷۵۰,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="4950000" data-rating="4.6">
+          <div class="card-media">
+            <img src="images/takhtemoayenehpezeshki.webp" alt="تخت معاینه پزشکی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=takht">تخت معاینه پزشکی</a></div>
+            <div class="stars">★★★★★<span>(۴.۶)</span></div>
+            <div class="price">۴,۹۵۰,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="2150000" data-rating="4.3">
+          <div class="card-media">
+            <img src="images/paravantashobimarestani.jpeg" alt="پاراوان تاشو بیمارستانی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=paravan">پاراوان تاشو بیمارستانی</a></div>
+            <div class="stars">★★★★☆<span>(۴.۳)</span></div>
+            <div class="price">۲,۱۵۰,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="3200000" data-rating="4.4">
+          <div class="card-media">
+            <img src="images/teralichandkarepezeshki.jpg" alt="ترالی پزشکی چند کاره">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=trolley">ترالی پزشکی چند کاره</a></div>
+            <div class="stars">★★★★☆<span>(۴.۴)</span></div>
+            <div class="price">۳,۲۰۰,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+        <div class="card" data-price="185000" data-rating="4.5">
+          <div class="card-media">
+            <img src="images/chartebinaeesanji.jpeg" alt="چارت بینایی‌سنجی">
+          </div>
+          <div class="card-body">
+            <div class="card-title"><a href="product.html?id=chart">چارت بینایی‌سنجی (اسنلن)</a></div>
+            <div class="stars">★★★★☆<span>(۴.۵)</span></div>
+            <div class="price">۱۸۵,۰۰۰ <small>تومان</small></div>
+            <button type="button" class="buy" data-role="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/></svg>افزودن به سبد خرید</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<footer>
+  <div class="foot-main">
+    <div class="foot-about">
+      <div class="foot-logo">تجهیزات پزشکی فرهنگ‌مد</div>
+      <p>مرکز تخصصی تأمین و عرضه تجهیزات پزشکی، کیت‌های کمک اولیه و تجهیزات بهداشتی مدارس با تضمین اصالت و کیفیت کالا.</p>
+    </div>
+    <div class="foot-col">
+      <h4>دسترسی سریع</h4>
+      <a href="products.html">محصولات</a>
+      <a href="about.html">درباره ما</a>
+      <a href="articles.html">مقالات پزشکی</a>
+      <a href="faq.html">سوالات متداول</a>
+    </div>
+    <div class="foot-col">
+      <h4>حساب کاربری</h4>
+      <a href="dashboard.html">حساب من</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="contact.html">تماس با ما</a>
+    </div>
+    <div class="foot-badges">
+      <div class="b">ENAMAD</div>
+      <div class="b">وزارت<br>بهداشت</div>
+      <div class="b">ضمانت<br>اصالت</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© ۱۴۰۳ تجهیزات پزشکی فرهنگ‌مد — تمامی حقوق محفوظ است.</span>
+    <span>طراحی و توسعه فروشگاه آنلاین</span>
+  </div>
+</footer>
+
+<script src="cart.js?v=10"></script>
+
+</body>
+</html>

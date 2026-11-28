@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<title>ورود به حساب کاربری | تجهیزات پزشکی فرهنگ‌مد</title>
+<link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span class="brand-line">تجهیزات پزشکی فرهنگ‌مد — مرکز تخصصی تجهیزات و ملزومات پزشکی</span>
+    <div class="links">
+      <a href="contact.html">تماس با ما</a>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="header-row container">
+    <a href="index.html" class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21c-4.5-2.7-8-6.2-8-10.6C4 6.4 6.7 4 9.6 4 11 4 12 4.8 12 4.8S13 4 14.4 4C17.3 4 20 6.4 20 10.4 20 14.8 16.5 18.3 12 21z"/></svg></span>
+      <span class="name">تجهیزات پزشکی فرهنگ‌مد<small>سلامت شما، اولویت ماست</small></span>
+    </a>
+    <div class="header-actions" style="margin-right:auto;">
+      <a class="icon-btn" href="cart.html" aria-label="سبد خرید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.6L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="badge">0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>ورود به حساب کاربری</h1>
+    <p class="sub" id="loginIntro">با شماره همراه و رمز عبورتان وارد شوید.</p>
+
+    <div class="auth-error" id="loginError"></div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>شماره همراه</label>
+        <input type="tel" name="phone" required placeholder="09123456789" pattern="09[0-9]{9}">
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" name="password" required placeholder="••••••••">
+      </div>
+      <button type="submit">ورود</button>
+    </form>
+
+    <div class="auth-switch">حساب کاربری ندارید؟ <a href="register.html" id="registerSwitchLink">ثبت‌نام کنید</a></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-main">
+    <div class="foot-about">
+      <div class="foot-logo">تجهیزات پزشکی فرهنگ‌مد</div>
+      <p>مرکز تخصصی تأمین و عرضه تجهیزات پزشکی، کیت‌های کمک اولیه و تجهیزات بهداشتی مدارس با تضمین اصالت و کیفیت کالا.</p>
+    </div>
+    <div class="foot-col">
+      <h4>دسترسی سریع</h4>
+      <a href="products.html">محصولات</a>
+      <a href="about.html">درباره ما</a>
+      <a href="articles.html">مقالات پزشکی</a>
+      <a href="faq.html">سوالات متداول</a>
+    </div>
+    <div class="foot-col">
+      <h4>حساب کاربری</h4>
+      <a href="dashboard.html">حساب من</a>
+      <a href="cart.html">سبد خرید</a>
+      <a href="contact.html">تماس با ما</a>
+    </div>
+    <div class="foot-badges">
+      <div class="b">ENAMAD</div>
+      <div class="b">وزارت<br>بهداشت</div>
+      <div class="b">ضمانت<br>اصالت</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© ۱۴۰۳ تجهیزات پزشکی فرهنگ‌مد — تمامی حقوق محفوظ است.</span>
+    <span>طراحی و توسعه فروشگاه آنلاین</span>
+  </div>
+</footer>
+
+<script src="cart.js?v=10"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var params = new URLSearchParams(window.location.search);
+  var redirect = params.get('redirect');
+  if(redirect === 'checkout'){
+    document.getElementById('loginIntro').textContent = 'برای تکمیل خرید، ابتدا وارد حساب کاربری‌تان شوید.';
+    document.getElementById('registerSwitchLink').href = 'register.html?redirect=checkout';
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var errBox = document.getElementById('loginError');
+    errBox.classList.remove('show');
+    var form = e.target;
+    var payload = {
+      phone: form.querySelector('[name="phone"]').value.trim(),
+      password: form.querySelector('[name="password"]').value
+    };
+    try{
+      var res = await fetch('api/login.php', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      var data = await res.json();
+      if(!res.ok || !data.ok){
+        errBox.textContent = data.error || 'ورود ناموفق بود.';
+        errBox.classList.add('show');
+        return;
+      }
+      window.location.href = (redirect === 'checkout') ? 'cart.html' : 'dashboard.html';
+    }catch(err){
+      errBox.textContent = 'خطا در ارتباط با سرور. بعداً دوباره تلاش کنید.';
+      errBox.classList.add('show');
+    }
+  });
+});
+</script>
+</body>
+</html>
